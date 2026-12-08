@@ -1,0 +1,92 @@
+#home {
+  --story-cream: var(--ivory);
+  --story-leaf: #e9eee1;
+  --story-paper: #f2eee3;
+  --story-journal: var(--surface);
+  --story-line: #758d70;
+  --story-petal: #a7b896;
+}
+.story-chapter { position: relative; display: flow-root; }
+.story-jars {
+  background: linear-gradient(var(--story-leaf), var(--story-cream) 30%, var(--story-cream) 68%, var(--story-leaf));
+}
+.story-garden { background: linear-gradient(var(--story-leaf), var(--story-paper)); }
+.story-letters { background: linear-gradient(var(--story-cream), var(--story-paper) 58%, var(--story-cream)); }
+.story-reading { background: linear-gradient(var(--story-cream), var(--story-journal) 26%, var(--story-journal) 66%, var(--story-leaf)); }
+#home .hero, #home .botanical-quote, #home .mood-section,
+#home .timeline-section, #home .library-preview { border: 0; }
+#home .botanical-quote { position: relative; padding-block: clamp(32px, 5vw, 64px); background: linear-gradient(var(--story-cream), var(--story-leaf)); }
+#home .botanical-quote blockquote { max-width: 740px; margin: 0 auto; }
+#home .mood-section, #home .timeline-section, #home .library-preview, #home .final-call { background: transparent; }
+#home .garden-preview { padding-block: clamp(40px, 6vw, 84px); }
+#home .timeline .growth-art { background: var(--story-paper); }
+#home .timeline::before { border-color: var(--story-line); opacity: .65; }
+#home .postcard-home { padding-bottom: clamp(40px, 6vw, 84px); }
+#home .library-preview { padding-top: clamp(36px, 5vw, 72px); }
+.story-break {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(86px, 11vw, 156px);
+  overflow: clip;
+  pointer-events: none;
+}
+.story-break--jars { min-height: clamp(55px, 7vw, 102px); }
+.story-break--garden { background: linear-gradient(var(--story-paper), var(--story-cream)); }
+.story-vine {
+  display: block;
+  width: min(360px, 68vw);
+  color: var(--story-line);
+}
+.botanical-quote .story-vine { margin: 0 auto 14px; width: min(220px, 55vw); }
+#home .mood-section { padding-bottom: clamp(20px, 4vw, 42px); }
+.mood-divider { margin-top: clamp(20px, 3vw, 36px); }
+.mood-divider .story-vine { width: min(280px, 60vw); margin-inline: auto; }
+.story-vine path { vector-effect: non-scaling-stroke; }
+.story-vine-leaves { fill: var(--story-petal); }
+.story-edge-sprig {
+  width: clamp(82px, 19vw, 248px);
+  position: absolute;
+  right: max(-42px, -3vw);
+  bottom: -38%;
+  opacity: .29;
+  --parallax-from: -3px;
+  --parallax-to: 3px;
+}
+:is(.story-break--jars, .story-break--library) .story-edge-sprig { left: max(-42px, -3vw); right: auto; scale: -1 1; }
+#home .hero-leaves { --parallax-from: 0px; --parallax-to: 6px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .story-vine[data-scroll-entered] .story-vine-stroke {
+    stroke-dasharray: 1;
+    animation: trace-vine .65s var(--ease-entrance) backwards;
+  }
+  :root:not([data-motion='reduce']) .story-vine[data-scroll-entered] .story-vine-leaves path {
+    animation: settle-leaves var(--motion-fast) calc(.4s + var(--leaf-step, 0) * .04s) var(--ease-organic) backwards;
+  }
+  .story-vine-leaves path:nth-child(2) { --leaf-step: 1; }
+  .story-vine-leaves path:nth-child(3) { --leaf-step: 2; }
+  .story-vine-leaves path:nth-child(4) { --leaf-step: 3; }
+  .story-vine-leaves path:nth-child(5) { --leaf-step: 4; }
+}
+@keyframes trace-vine { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes settle-leaves { from { opacity: .14; } to { opacity: 1; } }
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :root[data-motion='full'] #home .hero-leaves {
+      animation: drift-botanical linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 780px;
+    }
+    :root[data-motion='full'] .story-edge-sprig {
+      animation: drift-botanical linear both;
+      animation-timeline: view(block);
+    }
+  }
+}
+@keyframes drift-botanical { from { transform: translateY(var(--parallax-from)); } to { transform: translateY(var(--parallax-to)); } }
+@media (max-width: 730px) {
+  .story-break { min-height: 76px; }
+  .story-edge-sprig { display: none; }
+}

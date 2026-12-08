@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F7F5EF">
+    <meta name="description" content="Không gian sẻ chia và kết nối tâm lý học đường, nơi mỗi cảm xúc đều được lắng nghe, thấu hiểu và trân trọng.">
+    <meta property="og:title" content="ECHORICAL — Bản hòa âm của thế giới cảm xúc">
+    <meta property="og:description" content="Một khu vườn dành cho những cảm xúc của bạn.">
+    <meta property="og:site_name" content="ECHORICAL">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/botanical-preview.jpg">
+    <link rel="icon" type="image/svg+xml" href="/echorical.svg">
+    <script>
+      (() => {
+        let choice, motion
+        try {
+          choice = localStorage.getItem('echorical.theme')
+          motion = localStorage.getItem('echorical.motion')
+        } catch {}
+        document.documentElement.dataset.motion = matchMedia('(prefers-reduced-motion: reduce)').matches || motion === 'minimal'
+          ? 'reduce' : motion === 'gentle' ? 'gentle' : 'full'
+        const dark = choice === 'moonlit' || (choice !== 'healing' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'moonlit' : 'healing'
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#14251D' : '#F7F5EF'
+        if (location.pathname === '/') {
+          const prefix = '/terrarium-' + (dark ? 'moonlit' : 'healing')
+          for (const layer of ['scene', 'jar']) {
+            const image = document.createElement('link')
+            image.rel = 'preload'
+            image.as = 'image'
+            image.href = prefix + '-' + layer + '.svg'
+            document.head.append(image)
+          }
+        } else if (location.pathname === '/teacher/login') {
+          const image = document.createElement('link')
+          const art = dark ? 'hero-moonlit' : 'hero-garden'
+          image.rel = 'preload'
+          image.as = 'image'
+          image.setAttribute('fetchpriority', 'high')
+          image.imageSrcset = '/' + art + '-540.webp 540w, /' + art + '-1080.webp 1080w'
+          image.imageSizes = '(max-width: 730px) min(100vw - 40px, 425px), (max-width: 1280px) 44vw, 565px'
+          document.head.append(image)
+        }
+      })()
+    </script>
+    <title>ECHORICAL — Bản hòa âm của thế giới cảm xúc</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

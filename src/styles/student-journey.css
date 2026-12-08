@@ -1,0 +1,76 @@
+/* Student navigation and return path. */
+.support-finder { margin-block: 24px; padding: clamp(16px, 4vw, 38px); scroll-margin-top: 16px; }
+.support-finder h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.support-finder > p { color: var(--muted); margin: 8px 0 20px; }
+.support-directions { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(14px, 4vw, 56px); }
+.support-directions-list { border-top: 1px solid var(--border); }
+.support-directions-list button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  width: 100%;
+  min-height: 52px;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 12px;
+  border: 0;
+  border-inline-start: 2px solid transparent;
+  border-bottom: 1px solid var(--border);
+  color: var(--deep);
+  background: transparent;
+  text-align: start;
+  line-height: 1.4;
+}
+.support-directions-list button[aria-pressed="true"] { background: var(--pale-sage); border-inline-start-color: var(--forest); font-weight: 600; }
+.support-directions-list button:focus-visible { position: relative; z-index: 1; outline-offset: 1px; }
+.support-directions-list button svg, .support-destination-content > svg { color: var(--forest); }
+.support-destination {
+  display: grid;
+  align-items: center;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--pale-sage);
+}
+.support-destination-content { display: grid; justify-items: start; align-content: center; gap: 9px; }
+.support-destination-content p { color: var(--muted); margin: 0 0 4px; }
+.guest-bookmark {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--pale-sage);
+  color: var(--ink);
+  font-size: .83rem;
+}
+.guest-bookmark-mark { color: var(--forest); margin-top: 2px; }
+.guest-bookmark p { margin: 0; }
+.submission-success .guest-bookmark { max-width: 370px; margin: 10px auto 18px; text-align: start; }
+.bl-reply-footer .bl-reply-feedback { flex-basis: 100%; max-width: none; color: var(--bl-ink); }
+.bl-reply-footer .field-error { color: var(--danger-text); }
+
+@media (max-width: 680px) {
+  .support-directions { grid-template-columns: minmax(0, 1fr); }
+  .support-directions-list button { min-height: 48px; }
+}
+
+@media (max-width: 520px) {
+  .jar-grid { grid-template-columns: minmax(0, 1fr); }
+  .jar-card a { padding-inline: 16px; }
+  .jar-card h3 { font-size: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]) .support-directions-list button {
+    transition: background-color var(--motion-micro) var(--ease-soft), border-color var(--motion-micro) var(--ease-soft);
+  }
+  :root:not([data-motion="reduce"]) .support-destination-content,
+  :root:not([data-motion="reduce"]) .guest-bookmark--arrival .guest-bookmark-mark {
+    animation: student-detail-arrival var(--motion-fast) var(--ease-entrance) backwards;
+  }
+}
+@keyframes student-detail-arrival {
+  from { opacity: .7; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}

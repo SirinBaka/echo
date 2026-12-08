@@ -1,0 +1,187 @@
+:root { --ease: var(--ease-soft); }
+.screen-reader-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.reveal-line { display: block; padding-block: .04em; margin-block: -.04em; overflow: clip; overflow-clip-margin: .12em; }
+.reveal-line > span { display: block; }
+.hero-listen { position: relative; display: inline-block; }
+.hero-listen svg { position: absolute; width: 99%; height: .12em; bottom: -.02em; left: 2%; opacity: .48; color: var(--forest); pointer-events: none; }
+.magnetic-content { display: flex; align-items: center; gap: 9px; }
+.button.secondary:hover:not(:disabled) { text-decoration: underline; text-underline-offset: .24em; }
+.button-arrow { transition: transform var(--motion-micro) var(--ease-soft); }
+.hero-figure { isolation: isolate; }
+.terrarium-wind-layer, .terrarium-jar-float, .terrarium-plants, .ambient-light { position: absolute; inset: 0; pointer-events: none; }
+.terrarium-wind-layer { transform: translate(calc(var(--wind-x, 0px) * .55), calc(var(--wind-y, 0px) * .55)); transition: transform var(--motion-normal) var(--ease-organic); }
+.terrarium-scene { transform: translate(calc(var(--wind-x, 0px) * .22), calc(var(--wind-y, 0px) * .22)); transition: transform var(--motion-normal) var(--ease-organic); }
+.terrarium-plants { width: 100%; height: 100%; }
+.terrarium-stem { transform-origin: 268px 437px; --sway: 1.4deg; --sway-time: 7.4s; --sway-offset: -.8s; }
+.terrarium-stem.stem-right { --sway: -1.6deg; --sway-time: 9.1s; --sway-offset: -3s; }
+.terrarium-main-stem { fill: none; stroke: var(--art-stem,#658051); stroke-width: 2.1; stroke-linecap: round; }
+.terrarium-stem.stem-front { --sway: 1.2deg; --sway-time: 10.4s; --sway-offset: -5.1s; }
+.glass-light-sweep { opacity: .12; }
+.ambient-light { background: radial-gradient(ellipse at 58% 34%, #ede4a9 0%, transparent 52%); opacity: .1; }
+:root[data-theme='moonlit'] .ambient-light { background: radial-gradient(ellipse at 62% 25%, #dfd5b0 0%, transparent 42%); opacity: .075; }
+.gentle-butterfly { position: absolute; top: 0; left: 0; width: clamp(16px, 5%, 28px); color: #9f835d; opacity: 0; pointer-events: none; offset-path: path("M54 290 C96 161 159 202 190 143 S309 55 360 89 S429 125 482 70"); offset-rotate: auto 12deg; }
+.gentle-butterfly svg { width: 100%; fill: #dfba8e; }
+.story-edge-sprig svg { width: 100%; }
+.jar-submit { min-width: 154px; }
+.butterfly-wing { transform-origin: 16px 15px; }
+.floating-leaf { --leaf-time: 9s; --leaf-delay: -2.4s; --leaf-drift: 2px; }
+.floating-leaf-near { --leaf-time: 7.5s; --leaf-delay: -.8s; --leaf-drift: 5px; }
+.floating-leaf-far { --leaf-time: 12s; --leaf-delay: -5s; --leaf-drift: -4px; }
+.bloom-petal { transform-box: fill-box; transform-origin: 50% 90%; }
+
+.jar-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--shadow);
+  opacity: 0; transition: opacity var(--motion-micro) var(--ease-soft); pointer-events: none;
+}
+.jar-card:hover::before, .jar-card:focus-within::before { opacity: 1; }
+
+.envelope.open .envelope-flap { transform-origin: 114px 73px; transform: scaleY(-.58); opacity: .86; }
+.envelope.open .envelope-sheet { transform: translateY(-16px); }
+.envelope.open .envelope-seal { opacity: 0; }
+.conversation-intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.conversation-intro .envelope { width: clamp(58px, 15vw, 130px); flex-shrink: 0; }
+.botanical-checkmark { width: 72px; margin: 0 auto 12px; }
+.watering-effect { position: absolute; inset: 0; pointer-events: none; }
+.watering-effect, .watering-drops { opacity: 0; }
+.watering-can { transform-origin: 54px 26px; }
+
+.field :is(input:not([type='radio']):not([type='checkbox']), textarea, select) {
+  transition: border-color var(--motion-micro) var(--ease-soft), background-color var(--motion-micro) var(--ease-soft);
+}
+.field:focus-within { color: var(--forest); }
+.field :is(input,textarea,select):focus-visible { outline-offset: 2px; }
+.field :is(input,textarea,select)[aria-invalid='true'] { border-color: var(--error); }
+
+.animated-counter { font-variant-numeric: tabular-nums; }
+.animated-counter::after { counter-reset: motion-count var(--shown-count, var(--final-count)); content: counter(motion-count); }
+@property --shown-count { syntax: "<integer>"; initial-value: 0; inherits: false; }
+/* Idle counters retain their actual value in every motion mode. */
+.animated-counter { --shown-count: var(--final-count); }
+.chart-track i { transform-origin: left; }
+.case-table tbody tr:hover, .case-table tbody tr:focus-within { background: var(--pale-sage); }
+
+.wait-state span { animation-duration: var(--motion-slow); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .page-transition { animation: page-arrival var(--motion-fast) var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) .page-transition--botanical { animation-name: botanical-arrival; }
+  :root:not([data-motion='reduce']) body:has([data-home-intro]) .site-header .brand { animation: content-arrival var(--motion-normal) var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) body:has([data-home-intro]) .site-header .desktop-nav { animation: content-arrival var(--motion-normal) .08s var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) [data-home-intro] .hero-eyebrow { animation: content-arrival var(--motion-normal) .13s var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) [data-home-intro] .reveal-line > span { animation: type-arrival var(--motion-slow) calc(.17s + var(--line-order, 0) * .07s) var(--ease-entrance) backwards; }
+  .reveal-line:nth-child(2) { --line-order: 1; }
+  .reveal-line:nth-child(3) { --line-order: 2; }
+  :root:not([data-motion='reduce']) [data-home-intro] .hero-figure { animation: arch-uncover var(--motion-cinematic) .08s var(--ease-organic) backwards; }
+  :root:not([data-motion='reduce']) [data-home-intro] .hero-listen svg path { stroke-dasharray: 1; animation: trace-vine var(--motion-slow) .52s var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) [data-home-intro] .hero-content > :is(p,.hero-actions,.hero-note) { animation: content-arrival var(--motion-normal) .36s var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) [data-home-intro] .hero-actions { animation-delay: .43s; }
+  :root:not([data-motion='reduce']) [data-home-intro] .hero-note { animation-delay: .50s; }
+
+  :root:not([data-motion='reduce']) [data-scroll-entered][data-scroll-reveal='arch'] { animation: arch-uncover var(--motion-slow) var(--ease-organic) backwards; }
+  :root:not([data-motion='reduce']) [data-scroll-entered][data-scroll-reveal='curtain'] { animation: curtain-uncover var(--motion-slow) var(--ease-entrance) backwards; }
+
+  :root:not([data-motion='reduce']) .living-terrarium .terrarium-stem { animation: botanical-sway var(--sway-time) var(--sway-offset) var(--ease-natural) infinite; animation-play-state: paused; }
+  :root[data-ambient='full'] .living-terrarium .terrarium-jar-float { animation: terrarium-breathe var(--motion-ambient) var(--ease-natural) infinite paused; }
+  :root[data-ambient='full'] .living-terrarium .glass-light-sweep { animation: glass-light 17s -3s var(--ease-natural) infinite paused; }
+  :root[data-ambient='full'] .living-terrarium .floating-leaf { animation: leaf-on-wind var(--leaf-time) var(--leaf-delay) var(--ease-natural) infinite paused; }
+  :root[data-ambient='full'] .living-terrarium .ambient-light { animation: dappled-light 15s var(--ease-natural) infinite alternate paused; }
+  :root[data-ambient='full'] .gentle-butterfly { animation: butterfly-visit 18s 1s linear infinite paused; }
+  :root[data-ambient='full'] .butterfly-wing { animation: butterfly-flap .48s ease-in-out infinite alternate paused; }
+  :root[data-ambient='full'] .butterfly-wing.wing-right { animation-delay: -.23s; }
+  .living-terrarium[data-ambient-running] :is(.terrarium-stem,.terrarium-jar-float,.glass-light-sweep,.floating-leaf,.ambient-light,.gentle-butterfly,.butterfly-wing) { animation-play-state: running !important; }
+  :root:not([data-motion='reduce']) [data-home-intro] .bloom-petal,
+  :root:not([data-motion='reduce']) [data-growth-motion] .bloom-petal {
+    animation: flower-open var(--motion-slow) calc(.27s + var(--petal-order) * .028s) var(--ease-organic) backwards;
+  }
+  .living-terrarium:not([data-ambient-running]) .bloom-petal { animation-play-state: paused; }
+
+  :root:not([data-motion='reduce']) .envelope.open { animation: content-arrival var(--motion-normal) var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) .envelope.open .envelope-flap { animation: letter-unfold var(--motion-normal) var(--ease-organic) backwards; }
+  :root:not([data-motion='reduce']) .envelope.open .envelope-sheet { animation: letter-slide var(--motion-normal) .10s var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) .envelope.open .envelope-seal { animation: shade-out var(--motion-micro) var(--ease-exit) backwards; }
+  :root:not([data-motion='reduce']) .postcard-paper blockquote { animation: content-arrival var(--motion-normal) .12s var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) :is(.message-new,.field-error,.submission-success) { animation: content-arrival var(--motion-fast) var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) .botanical-check-stroke { stroke-dasharray: 1; animation: trace-vine var(--motion-slow) var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) .theme-icon { animation: content-arrival var(--motion-micro) var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) .submit-spinner { animation: spin var(--motion-slow) linear infinite; }
+  :root:not([data-motion='reduce']) .field input:is([type='checkbox'],[type='radio']):checked { animation: panel-arrive var(--motion-micro) var(--ease-soft) backwards; }
+  :root:not([data-motion='reduce']) .growth-seed { animation: content-arrival var(--motion-normal) var(--ease-organic) backwards; }
+  :root:not([data-motion='reduce']) [data-growth-motion] .growth-stem { stroke-dasharray: 1; animation: trace-vine var(--motion-normal) .1s var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) [data-growth-motion] .growth-leaf { animation: grow-leaf var(--motion-normal) .23s var(--ease-organic) backwards; transform-box: fill-box; transform-origin: bottom center; }
+  :root:not([data-motion='reduce']) [data-growth-motion] .growth-leaf:nth-of-type(2) { animation-delay: .29s; }
+  :root:not([data-motion='reduce']) [data-growth-motion] .growth-leaf:nth-of-type(3) { animation-delay: .34s; }
+  :root:not([data-motion='reduce']) .watering-effect { animation: watering-light var(--motion-slow) var(--ease-soft); }
+  :root:not([data-motion='reduce']) .watering-can { animation: tilt-can var(--motion-slow) var(--ease-natural); }
+  :root:not([data-motion='reduce']) .watering-drops { animation: water-fall var(--motion-normal) .13s var(--ease-organic); }
+
+  :root:not([data-motion='reduce']) .animated-counter[data-count] { animation: panel-fade var(--motion-fast) var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) .chart[data-scroll-entered] .chart-track i { animation: chart-draw var(--motion-slow) var(--ease-entrance) backwards; }
+  :root:not([data-motion='reduce']) .studio-sidebar .studio-nav { animation: panel-fade var(--motion-fast) var(--ease-entrance); }
+  :root:not([data-motion='reduce']) .studio-collapsed .studio-sidebar .studio-nav { animation-name: sidebar-fade; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .button:not(:disabled):hover .button-arrow { transform: translateX(4px); }
+  :root[data-motion='full'] .magnetic-content {
+    transform: translate(var(--magnet-x, 0px), var(--magnet-y, 0px));
+    transition: transform var(--motion-micro) var(--ease-organic);
+  }
+}
+
+@keyframes page-arrival { from { opacity: .88; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes botanical-arrival { from { opacity: .85; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes content-arrival { from { opacity: .88; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes type-arrival { from { opacity: .86; transform: translateY(.20em); } to { opacity: 1; transform: none; } }
+@keyframes arch-uncover { from { opacity: .83; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes curtain-uncover { from { opacity: .86; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes terrarium-breathe { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes botanical-sway { 0%,100% { transform: rotate(0); } 27% { transform: rotate(var(--sway)); } 71% { transform: rotate(calc(var(--sway) * -.65)); } }
+@keyframes leaf-on-wind { 0%,100% { transform: translate(0,0); } 52% { transform: translate(var(--leaf-drift),-4px) rotate(.4deg); } }
+@keyframes glass-light { 0%,68%,100% { opacity: .10; transform: translateX(0); } 84% { opacity: .37; transform: translateX(6px); } }
+@keyframes dappled-light { from { opacity: .055; transform: translateX(-4px); } to { opacity: .13; transform: translateX(4px); } }
+@keyframes butterfly-visit { 0% { opacity: 0; offset-distance: 0%; } 6% { opacity: .72; } 27% { opacity: .68; } 36%,100% { opacity: 0; offset-distance: 100%; } }
+@keyframes butterfly-flap { from { transform: scaleX(.56); } to { transform: scaleX(1); } }
+@keyframes flower-open { from { opacity: .44; transform: scale(.67); } to { opacity: 1; transform: scale(1); } }
+@keyframes letter-unfold { from { transform: none; opacity: 1; } to { transform: scaleY(-.58); opacity: .86; } }
+@keyframes letter-slide { from { transform: none; } to { transform: translateY(-16px); } }
+@keyframes shade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes panel-arrive { from { opacity: .82; transform: scale(.98) translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes grow-leaf { from { opacity: .25; transform: scale(.70); } to { opacity: 1; transform: none; } }
+@keyframes watering-light { 0%,100% { opacity: 0; } 24%,68% { opacity: .9; } }
+@keyframes tilt-can { 0%,100% { transform: none; } 42%,72% { transform: rotate(19deg) translateX(4px); } }
+@keyframes water-fall { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: .85; } 100% { opacity: 0; transform: translate(-4px,30px); } }
+@keyframes chart-draw { from { transform: scaleX(.14); opacity: .58; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes panel-fade { from { opacity: .75; } to { opacity: 1; } }
+@keyframes sidebar-fade { from { opacity: .84; } to { opacity: 1; } }
+
+@media (max-width: 730px) {
+  .conversation-intro { gap: 8px; }
+  .hero-listen svg { opacity: .39; }
+  :root:not([data-motion='reduce']) .page-transition { animation-duration: var(--motion-micro); }
+}
+:root[data-motion='reduce'] :is(.terrarium-scene,.terrarium-wind-layer) { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .terrarium-scene, .terrarium-wind-layer { transform: none; }
+}
+
+:root[data-shared-jar] { view-transition-name: none; }
+:root[data-shared-jar] [data-shared-jar-source],
+:root[data-shared-jar] .jar-detail .detail-illustration { view-transition-name: jar-artwork; }
+:root[data-shared-jar]::view-transition-group(jar-artwork) { animation-duration: var(--motion-medium); animation-timing-function: var(--ease-entrance); }
+:root[data-shared-jar] .jar-detail .jar-art { animation: none; }
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :root[data-motion='full'] #home .hero::before {
+      inset: -4px 0;
+      --parallax-from: -3px;
+      --parallax-to: 3px;
+      animation: drift-botanical linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 720px;
+    }
+  }
+}

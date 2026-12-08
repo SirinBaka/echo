@@ -1,0 +1,19 @@
+.moonlit-support { color: #e6dec8; background: #14251d; min-height: 58vh; }
+.moonlit-support .inner-page { padding-bottom: 3rem; }
+.moonlit-support :is(h1,h2,h3,.page-heading p,.text-link) { color: #e6dec8; }
+.moonlit-support .button.secondary { background: #182d24; border-color: #a8bba1; color: #e6dec8; }
+.moonlit-support .button.primary { background: #e6dec8; color: #14251d; border-color: #e6dec8; }
+.moonlit-support :is(input,select,textarea) { color: #e6dec8; background: #182d24; border-color: #a8bba1; }
+.moonlit-banner { background: #182d24 url('/hero-moonlit-540.webp') no-repeat right center / auto 100%; padding: clamp(1rem,4vw,3rem); border-radius: 1rem; }
+.moonlit-banner .page-heading { background: #182d24; border-radius: .5rem; padding-inline: .75rem; width: fit-content; }
+.moonlit-panel { background: #182d24; border: 1px solid #344f3e; border-radius: .75rem; padding: clamp(1rem,3vw,1.75rem); }
+.moonlit-activities { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: 1rem; }
+.moonlit-support progress { width: min(100%,28rem); accent-color: #a8bba1; }
+.moon-sound-panel { padding: 1rem; background: #182d24; overflow: auto; }
+.moon-sound-panel[data-scene="moss"] { background: #344f3e; }
+.moon-breath { display: grid; place-items: center; margin: 1.5rem auto; width: 8rem; height: 8rem; border: 1px solid #a8bba1; border-radius: 50%; background: #344f3e; }
+.moon-step-label, .moon-grounding-step { text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .moon-breath { transition: transform 1s ease-in-out; }
+  :root:not([data-motion='reduce']) .moon-breath[data-phase="in"] { transform: scale(1.16); }
+}

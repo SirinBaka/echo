@@ -1,0 +1,7 @@
+.echo-identity-card { max-width: 42rem; margin-block: 1rem; }
+.echo-identity-card h2 { display: flex; align-items: center; gap: .5rem; }
+.echo-recovery-key { display: block; overflow-wrap: anywhere; padding: .75rem; border: 1px solid var(--border); border-radius: .5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .echo-identity-card { animation: echo-card-reveal .18s ease-out both; }
+}
+@keyframes echo-card-reveal { from { opacity: .55; } to { opacity: 1; } }

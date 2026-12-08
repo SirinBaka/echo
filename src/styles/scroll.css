@@ -1,0 +1,20 @@
+.icon-button.back-to-top {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 22;
+  background: var(--surface);
+  border: 1px solid var(--control-line, #aab9a7);
+  box-shadow: var(--shadow);
+}
+.icon-button.back-to-top:hover { background: var(--pale-sage); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .back-to-top {
+    animation: scroll-enter var(--motion-fast) var(--ease-entrance) backwards;
+  }
+}
+@keyframes scroll-enter {
+  from { opacity: .8; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}

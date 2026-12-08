@@ -1,0 +1,163 @@
+:root {
+  --control-line: #a9b8a7;
+  --tooltip-surface: var(--deep);
+  --tooltip-ink: var(--surface);
+}
+:root[data-theme='moonlit'] {
+  color-scheme: dark;
+  --ivory: #14251d;
+  --pale-sage: #20382c;
+  --surface: #344f3e;
+  --botanical: #9eb49a;
+  --ink: #e9ddc4;
+  --deep: #e9ddc4;
+  --forest: #c4d5b9;
+  --muted: #ded8c2;
+  --olive: #d0d4bd;
+  --border: #647e6b;
+  --control-line: #91a68f;
+  --sage: #4b6450;
+  --sand: #64523b;
+  --rose: #bd8c86;
+  --yellow: #dfc68c;
+  --blue: #b0c8c8;
+  --error: #eba599;
+  --danger-text: #ffd0c5;
+  --tint-blue: #30484c;
+  --tint-green: #344f3e;
+  --tint-yellow: #4f4734;
+  --tint-sand: #4c453a;
+  --tint-rose: #4c3b42;
+  --shadow: 0 8px 28px rgba(5, 16, 11, .18);
+  --night-gold: #dcc38e;
+  --night-paper: #20382c;
+  --night-border: #78917b;
+  --night-footer: #0f1f17;
+  --tooltip-surface: #e9ddc4;
+  --tooltip-ink: #14251d;
+  --art-leaf-1: #91ac87;
+  --art-leaf-2: #b2c1a0;
+  --art-leaf-3: #718f77;
+  --art-leaf-4: #a0b49b;
+  --art-leaf-line: #c7b982;
+  --art-vein: #f0e3b6;
+  --art-stem: #acc09b;
+  --art-petal-1: #eee0b7;
+  --art-petal-2: #f2e8d0;
+  --art-petal-3: #d7dfbd;
+  --art-petal-4: #e5cfb7;
+  --art-petal-5: #ead6c3;
+  --art-gold-line: #e3ce9f;
+  --art-glass-light: #69877a;
+  --art-glass-deep: #27473b;
+  --art-paper: #9b885f;
+  --art-letter: #d7bd8b;
+  --art-silhouette: #789680;
+  --art-frame: #294439;
+  --art-moon: #ddcca2;
+}
+html { background: var(--ivory); }
+.drawer .drawer-theme { margin-top: 16px; width: 100%; }
+.login-main { position: relative; }
+.login-theme { position: absolute; right: 16px; top: 12px; }
+.login-theme .theme-control::before { left: auto; right: 0; transform: none; }
+.theme-control[data-tooltip] { position: relative; }
+[data-tooltip] { position: relative; }
+[data-tooltip]::before {
+  content: attr(data-tooltip);
+  position: absolute; z-index: 26; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  padding: 5px 9px; border-radius: 6px; background: var(--tooltip-surface); color: var(--tooltip-ink);
+  font: 500 .75rem/1.4 var(--sans); white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .15s var(--ease);
+}
+[data-tooltip]:hover::before, [data-tooltip]:focus-visible::before { opacity: 1; visibility: visible; }
+.studio-nav [data-tooltip]::before, .back-to-top[data-tooltip]::before { inset: 50% auto auto calc(100% + 7px); transform: translateY(-50%); }
+.back-to-top[data-tooltip]::before { inset: 50% calc(100% + 7px) auto auto; }
+.header-actions .theme-control::before,
+.studio-topbar .theme-control::before { left: auto; right: 0; transform: none; }
+@media (max-width: 379px) { .header-actions .header-theme { display: none; } }
+@media (min-width: 380px) { .drawer .drawer-theme { display: none; } }
+
+:root[data-theme='moonlit'] #home {
+  --story-cream: #14251d;
+  --story-leaf: #20382c;
+  --story-paper: #192d23;
+  --story-journal: #253d31;
+  --story-line: #dcc38e;
+  --story-petal: #9eb49a;
+}
+:root[data-theme='moonlit'] .hero {
+  background: radial-gradient(ellipse at 74% 32%, #314939 0%, transparent 57%), var(--ivory);
+}
+:root[data-theme='moonlit'] .hero::before { opacity: .11; }
+:root[data-theme='moonlit'] .hero-content h1 em { color: var(--forest); }
+:root[data-theme='moonlit'] .hero-eyebrow { border-color: var(--night-border); }
+:root[data-theme='moonlit'] .hero-edge { opacity: .2; }
+.moon-fireflies { position: absolute; inset: 0; width: 100%; height: 100%; fill: #f3dba1; opacity: .7; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .moon-fireflies circle:nth-child(odd) { animation: appear-fireflies 1.4s .18s var(--ease) backwards; }
+  :root:not([data-motion='reduce']) .moon-fireflies circle:nth-child(even) { animation: appear-fireflies 1.6s .55s var(--ease) backwards; }
+}
+@keyframes appear-fireflies { from { opacity: .12; } to { opacity: 1; } }
+
+:root[data-theme='moonlit'] .site-header { background: #1b3026; }
+:root[data-theme='moonlit'] .brand-mark { border-color: var(--border); }
+:root[data-theme='moonlit'] .button.primary {
+  background: var(--botanical); border-color: var(--botanical); color: var(--ivory);
+}
+:root[data-theme='moonlit'] .button.primary:hover:not(:disabled) { background: var(--forest); border-color: var(--forest); }
+:root[data-theme='moonlit'] .button.secondary { border-color: var(--control-line); }
+:root[data-theme='moonlit'] .button.secondary:hover:not(:disabled),
+:root[data-theme='moonlit'] .icon-button:hover:not(:disabled),
+:root[data-theme='moonlit'] .quiet-button:hover:not(:disabled) { background: var(--sage); }
+:root[data-theme='moonlit'] :focus-visible { outline-color: var(--night-gold); }
+:root[data-theme='moonlit'] ::selection { background: var(--botanical); color: var(--ivory); }
+:root[data-theme='moonlit'] .footer { background: var(--night-footer); color: var(--ink); }
+:root[data-theme='moonlit'] .footer .brand,
+:root[data-theme='moonlit'] .footer .brand small,
+:root[data-theme='moonlit'] .footer h2,
+:root[data-theme='moonlit'] .footer .brand-mark { color: var(--ink); }
+:root[data-theme='moonlit'] .footer p, :root[data-theme='moonlit'] .footer-content div > a:not(.brand),
+:root[data-theme='moonlit'] .footer-bottom { color: var(--muted); }
+:root[data-theme='moonlit'] .footer-bottom { border-color: var(--border); }
+:root[data-theme='moonlit'] .dialog { box-shadow: 0 16px 44px rgba(0, 0, 0, .42); border: 1px solid var(--border); }
+:root[data-theme='moonlit'] .dialog::backdrop { background: rgba(7, 16, 12, .68); }
+:root[data-theme='moonlit'] input:not([type='radio']):not([type='checkbox']),
+:root[data-theme='moonlit'] select, :root[data-theme='moonlit'] textarea {
+  background-color: var(--night-paper); border-color: var(--control-line);
+}
+:root[data-theme='moonlit'] input[aria-invalid='true'], :root[data-theme='moonlit'] textarea[aria-invalid='true'],
+:root[data-theme='moonlit'] select[aria-invalid='true'] { border-color: var(--error); }
+:root[data-theme='moonlit'] .notice { border-color: var(--night-border); }
+:root[data-theme='moonlit'] .notebook textarea { background: repeating-linear-gradient(var(--night-paper) 0 25px, #425b48 25px 26px); }
+:root[data-theme='moonlit'] .jar-card,
+:root[data-theme='moonlit'] .calendar-grid button[aria-pressed='true'],
+:root[data-theme='moonlit'] .filter-tabs button[aria-pressed='true'],
+:root[data-theme='moonlit'] .mood-options button[aria-pressed='true'] { border-color: var(--night-border); }
+:root[data-theme='moonlit'] .jar-card:hover, :root[data-theme='moonlit'] .jar-card:focus-within { border-color: var(--botanical); }
+:root[data-theme='moonlit'] .mood-options button span { background: var(--surface); }
+:root[data-theme='moonlit'] .mood-options button svg { color: var(--forest); }
+:root[data-theme='moonlit'] .mood-options button[aria-pressed='true'] span { background: var(--sage); }
+:root[data-theme='moonlit'] .mood-options button:nth-child(1) svg { color: var(--blue); }
+:root[data-theme='moonlit'] .mood-options button:nth-child(3) svg { color: var(--night-gold); }
+:root[data-theme='moonlit'] .mood-options button:nth-child(5) svg { color: #edb9ad; }
+:root[data-theme='moonlit'] .message { background: #233b30; border: 1px solid #698470; }
+:root[data-theme='moonlit'] .message.student { background: #514638; border-color: #9d8b6b; }
+:root[data-theme='moonlit'] .message time, :root[data-theme='moonlit'] .message strong { color: var(--muted); }
+:root[data-theme='moonlit'] .status-responded { background: #42604a; }
+:root[data-theme='moonlit'] .chart-track { background: #20362b; }
+:root[data-theme='moonlit'] .chart-track i { background: var(--botanical); }
+:root[data-theme='moonlit'] .chart li:nth-child(2n) .chart-track i { background: #bdc9a5; }
+:root[data-theme='moonlit'] .postcard-illustration { background: #4b4238; }
+
+::view-transition-group(root) { animation-duration: var(--motion-micro); }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: var(--motion-micro);
+  animation-timing-function: var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .001ms; }
+}
+:root[data-motion='reduce']::view-transition-group(root),
+:root[data-motion='reduce']::view-transition-old(root),
+:root[data-motion='reduce']::view-transition-new(root) { animation-duration: .001ms; }

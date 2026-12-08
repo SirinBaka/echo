@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-consultation/
+*.local
+.env
+.echorical-db/
+.echorical-qa-db/

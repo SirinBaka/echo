@@ -1,0 +1,44 @@
+{
+  "name": "echorical",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "api": "node --env-file-if-exists=.env --env-file-if-exists=.env.local server/index.mjs",
+    "account:create": "node --env-file-if-exists=.env --env-file-if-exists=.env.local server/provision.mjs",
+    "api:seed": "node --env-file-if-exists=.env --env-file-if-exists=.env.local server/seed-dev.mjs",
+    "test:api": "node --test server/*.test.mjs",
+    "dev:consultation": "vite --mode consultation --host localhost --port 5174 --strictPort",
+    "build:consultation": "tsc --noEmit && vite build --mode consultation --outDir dist-consultation",
+    "worker": "node --env-file-if-exists=.env --env-file-if-exists=.env.local server/index.mjs --worker-only"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@fontsource-variable/lora": "^5.3.0",
+    "@fontsource/be-vietnam-pro": "^5.3.0",
+    "fastify": "^5.12.8",
+    "lucide-react": "^1.87.0",
+    "mailparser": "^3.15.2",
+    "motion": "^15.0.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "private": true
+}

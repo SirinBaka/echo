@@ -1,0 +1,80 @@
+.jar-art { width: min(100%, 136px); height: auto; }
+.jar-inner { transform-origin: 74px 110px; }
+.jar-lid { transform-origin: 73px 34px; }
+.jar-glints { transform-origin: 73px 77px; }
+.jar-particles, .jar-light-sweep { opacity: 0; }
+.jar-envelope-paper { transform: translateY(5px); }
+.jar-art[data-jar-open] .jar-lid { transform: translate(-1px, -5px) rotate(-4deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .jar-card .jar-art { transition: transform var(--motion-fast) var(--ease-organic); }
+  :root:not([data-motion='reduce']) .jar-art :is(.jar-inner,.jar-lid,.jar-companion-bloom,.jar-envelope-paper,.jar-note,.jar-sprig,.bloom-petal,.jar-companion-shoot) {
+    transition: transform var(--motion-fast) var(--ease-entrance), scale var(--motion-fast) var(--ease-entrance);
+  }
+  :root:not([data-motion='reduce']) .jar-art :is(.jar-reflection,.jar-glints) {
+    transition: opacity var(--motion-micro) var(--ease-soft);
+  }
+  :root:not([data-motion='reduce']) .jar-card a:focus-visible .jar-art,
+  :root:not([data-motion='reduce']) .jar-card a[data-jar-hover] .jar-art {
+    transform: translateY(-4px);
+  }
+
+  /* First reveal follows the collection's existing stagger. */
+  :root:not([data-motion='reduce']) .jar-card[data-scroll-entered] .jar-art,
+  :root:not([data-motion='reduce']) .jar-art[data-jar-open] {
+    animation: jar-arrive var(--motion-normal) var(--jar-delay, 0s) var(--ease-organic) backwards;
+  }
+  :root:not([data-motion='reduce']) .jar-card[data-scroll-entered] .jar-art[data-jar-variant='0'] .bloom-petal,
+  :root:not([data-motion='reduce']) .jar-art[data-jar-open][data-jar-variant='0'] .bloom-petal {
+    animation: jar-bloom var(--motion-normal) calc(var(--jar-delay, 0s) + var(--petal-order) * .027s) var(--ease-organic) backwards;
+  }
+  :root:not([data-motion='reduce']) .jar-card[data-scroll-entered] .jar-art[data-jar-variant='1'] .jar-sprig,
+  :root:not([data-motion='reduce']) .jar-art[data-jar-open][data-jar-variant='1'] .jar-sprig {
+    animation: jar-sprout var(--motion-slow) var(--jar-delay, 0s) var(--ease-organic) backwards;
+  }
+  :root:not([data-motion='reduce']) .jar-card[data-scroll-entered] .jar-art[data-jar-variant='2'] .jar-light-sweep,
+  :root:not([data-motion='reduce']) .jar-art[data-jar-open] .jar-light-sweep {
+    animation: jar-glass-light var(--motion-slow) var(--jar-delay, 0s) var(--ease-soft);
+  }
+  :root:not([data-motion='reduce']) .jar-card[data-scroll-entered] .jar-art[data-jar-variant='3'] .jar-companion-bloom,
+  :root:not([data-motion='reduce']) .jar-art[data-jar-open][data-jar-variant='3'] .jar-companion-bloom {
+    animation: jar-flower-pair var(--motion-slow) var(--jar-delay, 0s) var(--ease-organic) backwards;
+  }
+  :root:not([data-motion='reduce']) .jar-card[data-scroll-entered] .jar-art[data-jar-variant='4'] .jar-envelope-paper,
+  :root:not([data-motion='reduce']) .jar-art[data-jar-open][data-jar-variant='4'] .jar-envelope-paper {
+    animation: jar-lift-letter var(--motion-slow) var(--jar-delay, 0s) var(--ease-organic);
+  }
+
+  :root:not([data-motion='reduce']) .jar-card a:is([data-jar-hover],:focus-visible,:active) .jar-inner,
+  :root:not([data-motion='reduce']) .jar-art[data-jar-open] .jar-inner { transform: var(--jar-interaction, none); }
+  .jar-art[data-jar-variant='4'] { --jar-interaction: translateY(-4px) rotate(4deg); }
+  .jar-companion-bloom { --flower-lean: -3px; }
+  .jar-companion-left { --flower-lean: 3px; }
+
+  :root:not([data-motion='reduce']) .jar-card a:is([data-jar-hover],:focus-visible,:active) .jar-art[data-jar-variant='3'] .jar-companion-bloom,
+  :root:not([data-motion='reduce']) .jar-art[data-jar-open][data-jar-variant='3'] .jar-companion-bloom { transform: translate(var(--flower-lean), -3px); }
+  :root:not([data-motion='reduce']) .jar-card a:is([data-jar-hover],:focus-visible,:active) .jar-envelope-paper,
+  :root:not([data-motion='reduce']) .jar-art[data-jar-open] .jar-envelope-paper { transform: translateY(-5px); }
+  :root:not([data-motion='reduce']) .jar-card a:is([data-jar-hover],:focus-visible,:active) .jar-reflection { opacity: 1; }
+  :root:not([data-motion='reduce']) .jar-card a:is([data-jar-hover],:focus-visible,:active) .jar-art[data-jar-variant='2'] .jar-glints { animation: jar-glow var(--motion-normal) var(--ease-organic) backwards; }
+
+  :root:not([data-motion='reduce']) .jar-card a:is([data-jar-hover],:focus-visible) .jar-note { transform: translateY(-7px); }
+  :root:not([data-motion='reduce']) .jar-card a:is([data-jar-hover],:focus-visible) .jar-sprig { transform-origin: 73px 108px; transform: rotate(-6deg); }
+  :root:not([data-motion='reduce']) .jar-card a:is([data-jar-hover],:focus-visible) [data-jar-variant='2'] .bloom-petal { scale: 1.10; }
+  :root:not([data-motion='reduce']) .jar-card a:is([data-jar-hover],:focus-visible) .jar-companion-shoot { transform: translateY(-6px); }
+  :root:not([data-motion='reduce']) .jar-card a:active .jar-art { transform: scale(.975); transition-duration: var(--motion-instant); }
+  :root:not([data-motion='reduce']) .jar-card a:active .jar-lid { transform: translate(-1px, -6px) rotate(-5deg); }
+  :root:not([data-motion='reduce']) .jar-art[data-jar-open] .jar-lid { animation: jar-open-lid var(--motion-normal) var(--ease-organic) backwards; }
+  :root:not([data-motion='reduce']) .jar-card a:active .jar-particles,
+  :root:not([data-motion='reduce']) .jar-art[data-jar-open] .jar-particles { animation: jar-rise var(--motion-slow) var(--ease-entrance) both; }
+}
+
+@keyframes jar-arrive { from { opacity: .72; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }
+@keyframes jar-bloom { from { opacity: .5; transform: scale(.64); } to { opacity: 1; transform: scale(1); } }
+@keyframes jar-sprout { from { opacity: .6; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes jar-glass-light { from { opacity: 0; transform: translateX(-33px); } 40% { opacity: .55; } to { opacity: 0; transform: translateX(45px); } }
+@keyframes jar-flower-pair { from { opacity: .68; translate: calc(var(--flower-lean) * -1) 3px; } to { opacity: 1; translate: 0 0; } }
+@keyframes jar-lift-letter { 0%,100% { translate: 0 0; } 58% { translate: 0 -7px; } }
+@keyframes jar-glow { 0% { opacity: .3; transform: scale(.76); } 60% { opacity: .94; transform: scale(1.14); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes jar-open-lid { from { transform: none; } 60% { transform: translate(-2px, -8px) rotate(-7deg); } }
+@keyframes jar-rise { 0% { opacity: 0; transform: translateY(2px); } 35% { opacity: .8; } 100% { opacity: 0; transform: translateY(-11px); } }

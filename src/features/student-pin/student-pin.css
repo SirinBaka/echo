@@ -1,0 +1,106 @@
+.pin-dialog {
+  width: min(calc(100% - 32px), 460px);
+}
+.pin-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.pin-dialog-head h2 {
+  font-size: clamp(1.35rem, 3.4vw, 1.75rem);
+  margin-top: 4px;
+}
+.pin-dialog-lead {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-bottom: 16px;
+}
+.pin-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-block: 10px 4px;
+}
+.field input.pin-box,
+input.pin-box,
+.pin-box {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  max-width: 56px !important;
+  flex: 0 0 56px !important;
+  aspect-ratio: 1 / 1;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 1.5px solid var(--border);
+  background: var(--ivory);
+  color: var(--deep);
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: border-color .16s var(--ease), box-shadow .16s var(--ease), background-color .16s var(--ease), transform .16s var(--ease);
+}
+.field input.pin-box:focus,
+input.pin-box:focus,
+.pin-box:focus {
+  outline: none;
+  border-color: var(--forest);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(66, 99, 79, .18);
+  transform: scale(1.04);
+}
+.pin-boxes--shake {
+  animation: pin-shake 320ms ease-in-out;
+}
+@keyframes pin-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.pin-error {
+  color: var(--danger-text);
+  font-size: .85rem;
+  text-align: center;
+  margin: 8px 0 0;
+}
+.pin-actions {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.pin-actions--spread {
+  justify-content: space-between;
+}
+.pin-reset-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  font-size: .84rem;
+}
+.pin-lock-gate {
+  max-width: 520px;
+  margin: 48px auto;
+  padding: clamp(24px, 4vw, 36px);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.pin-lock-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--pale-sage);
+  color: var(--forest);
+}
+.pin-lock-gate p {
+  color: var(--muted);
+  max-width: 380px;
+}

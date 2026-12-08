@@ -1,0 +1,6 @@
+.presence-status { display: grid; gap: .25rem; }
+.presence-status span { display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; }
+.presence-status span::before { content: ""; width: .65rem; height: .65rem; border: 1px solid currentColor; border-radius: 50%; }
+.presence-status span[data-presence="available"]::before { background: currentColor; }
+.presence-schedule { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); }
+.presence-schedule fieldset { min-width: 0; }
